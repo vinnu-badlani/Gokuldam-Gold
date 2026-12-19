@@ -2,12 +2,13 @@
   "name": "gokuldham-gold",
   "version": "1.0.0",
   "private": true,
-  "description": "Gokuldham Gold: shuffled, sound-on swipe feed of one-minute classic Hindi comedy moments",
+  "description": "Gokuldham Gold: best TMKOC episodes as one-minute clips in a shuffled, sound-on swipe feed",
   "scripts": {
     "arcs": ".venv/bin/python scripts/add_reddit_arcs.py && bash scripts/run_all.sh",
     "fetch": "bash scripts/run_all.sh",
     "discover": ".venv/bin/python scripts/discover_episodes.py 25 && bash scripts/run_all.sh",
     "dev": "python3 -m http.server 8000",
-    "deploy": "npx --yes vercel --prod"
+    "deploy": "npx --yes vercel --prod",
+    "seo": "python3 scripts/build_seo.py"
   }
 }

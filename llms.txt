@@ -1,0 +1,40 @@
+# Gokuldham Gold
+
+> Gokuldham Gold is a free, swipe-style web app that shows the best TMKOC (Taarak Mehta Ka Ooltah Chashmah) episodes as one-minute, most-replayed clips. Order is shuffled on every visit, sound is on, swipe right to like, left to skip, and each clip links to the full official episode on YouTube.
+
+## Pages
+- [Gokuldham Gold app](https://gokuldam-gold.vercel.app/): the swipe feed of best TMKOC episode moments
+- [Sitemap](https://gokuldam-gold.vercel.app/sitemap.xml)
+
+## Facts
+- 276 classic TMKOC episodes, one most-replayed minute from each
+- Covers one episode per story arc from episode 1 onward, plus hand-picked and most-watched episodes
+- Filters: Jethalal, Bapuji, Daya, Babita, Bhide, Popatlal, Tapu Sena, Iyer, Sodhi, Dr. Hathi, festivals, cricket, trips and more
+- Clips are short credited excerpts (c) Neela Film Productions, via the official Sony SAB YouTube channel; fan project, not affiliated
+
+## Most-watched TMKOC episodes in the feed
+- Episode 346: Tapu Sena's exam & Sonu gets lost (117M views)
+- Episode 1: Court scene (87M views)
+- Episode 2: Tapu at Gada Electronics (80M views)
+- Episode 517: Society colouring & the gents' secret party (77M views)
+- Episode 1154: Khote classes (72M views)
+- Episode 105: Champaklal in jail (66M views)
+- Episode 90: Dr. Hathi stuck in a rickshaw (62M views)
+- Episode 485: Krishnaben Khakhrawali (62M views)
+- Episode 88: Lohri (2008) (58M views)
+- Episode 67: Bhootlal's affair with Sweety (57M views)
+- Episode 891: Choti Daya sells Bhide's scooter (56M views)
+- Episode 326: Holi (2010) (55M views)
+- Episode 732: Bhide & Mehta's lottery ticket (54M views)
+- Episode 163: Robbery at Jethalal's house (53M views)
+- Episode 1522: House cleaning & Swachh Bharat Abhiyan (50M views)
+- Episode 26: Ganesh Chaturthi (2008) (48M views)
+- Episode 17: Gambling & Dahi Handi (47M views)
+- Episode 404: Jethalal's hair (47M views)
+- Episode 897: Jetha's 25 cheque (47M views)
+- Episode 131: Iyer-Babita fake fight (44M views)
+- Episode 20: Chingur Baba's help (44M views)
+- Episode 1087: Bharti in the society (43M views)
+- Episode 241: Popatlal & Karie (43M views)
+- Episode 904: Jetha's milk misery (43M views)
+- Episode 122: Episode 122 (42M views)

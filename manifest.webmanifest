@@ -1,7 +1,7 @@
 {
   "name": "Gokuldham Gold",
   "short_name": "Gokuldham Gold",
-  "description": "One-minute Hindi comedy moments. Swipe, like, skip.",
+  "description": "Best TMKOC episodes as one-minute clips. Swipe, like, skip.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -31,5 +31,6 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/"
 }
