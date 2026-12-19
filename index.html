@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1008" />
+  <title>Gokuldham Gold — TMKOC Best Moments</title>
+  <meta name="claude:search" content="A vertical, auto-playing swipe feed of the most-replayed minute from about 270 classic Taarak Mehta Ka Ooltah Chashmah episodes, in random order with sound on. Dark short-video app UI with a yellow accent: For You / Following tabs, swipe right to like (green glow, Pasand!), swipe left to skip, Undo, a details bottom sheet with Watch Full Episode and More Like This, and a bottom navigation bar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <main id="feed" class="feed" aria-label="Clip feed"></main>
+
+    <!-- top: logo + tabs -->
+    <header class="top">
+      <div class="logo" aria-label="Gokuldham Gold">
+        <span class="l1">Gokuldham</span>
+        <span class="l2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg>Gold</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Feed">
+        <button type="button" role="tab" data-tab="following" aria-selected="false">Following</button>
+        <button type="button" role="tab" data-tab="foryou" aria-selected="true">For You</button>
+      </nav>
+    </header>
+
+    <button id="muteBtn" class="mute" type="button" aria-label="Turn sound off"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
+    <!-- Undo / Skip / Pasand: shows while dragging and for a few seconds after an action -->
+    <div id="actionbar" class="actionbar" aria-label="Swipe actions">
+      <button type="button" class="ab undo" data-act="undo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a8 8 0 1 1-1 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.5 4v5.5H10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>Undo</small></button>
+      <button type="button" class="ab skip" data-act="skip"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><small>Skip</small></button>
+      <button type="button" class="ab like" data-act="like"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><small>Pasand</small></button>
+    </div>
+
+    <!-- bottom navigation -->
+    <nav class="bottomnav" aria-label="Main">
+      <button type="button" data-nav="home" class="on" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3.2 3 10.6V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.4z"/></svg></button>
+      <button type="button" data-nav="likes" aria-label="Pasand kiye"><svg viewBox="0 0 24 24" class="line"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg><b id="likedCount" class="badge">0</b></button>
+      <button type="button" data-nav="browse" aria-label="Browse"><svg viewBox="0 0 24 24" class="line"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></button>
+      <button type="button" data-nav="about" aria-label="About"><svg viewBox="0 0 24 24" class="line"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button>
+    </nav>
+
+    <!-- bottom sheets -->
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-panel" data-panel="detail" role="dialog" aria-label="Episode details">
+        <div class="grab"></div>
+        <button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <div class="d-head">
+          <img id="dImg" alt="" />
+          <div class="d-txt"><h2 id="dTitle"></h2><div id="dEp" class="d-ep"></div><p id="dDesc"></p></div>
+        </div>
+        <a id="dWatch" class="cta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>Watch Full Episode</a>
+        <button type="button" id="dShare" class="rowbtn"><svg viewBox="0 0 24 24" class="line"><path d="M14 4l7 6.5-7 6.5v-4c-5 0-8.5 1.5-11 5 .6-5.5 4-9.6 11-10z"/></svg><span>Share</span></button>
+        <button type="button" id="dInfoBtn" class="rowbtn" aria-expanded="false"><svg viewBox="0 0 24 24" class="line"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Episode Details</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <dl id="dInfo" class="d-info" hidden></dl>
+        <h3 id="dMoreH">More Like This</h3>
+        <div id="dMore" class="more"></div>
+      </div>
+
+      <div class="sheet-panel" data-panel="likes" role="dialog" aria-label="Pasand kiye">
+        <div class="grab"></div>
+        <button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <h2 class="sh-title">Pasand kiye</h2>
+        <div id="likesSheetGrid" class="likes-grid"></div>
+      </div>
+
+      <div class="sheet-panel" data-panel="browse" role="dialog" aria-label="Browse">
+        <div class="grab"></div>
+        <button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <h2 class="sh-title">Kiska dekhna hai?</h2>
+        <div id="chips" class="chips" role="tablist" aria-label="Filter clips"></div>
+      </div>
+
+      <div class="sheet-panel" data-panel="about" role="dialog" aria-label="About">
+        <div class="grab"></div>
+        <button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <h2 class="sh-title">Gokuldham Gold</h2>
+        <p class="about">Taarak Mehta ke sabse zyada replay hue pal, har classic episode se ek minute. Order har baar alag.</p>
+        <ul class="about-list">
+          <li><kbd>→</kbd> pasand · <kbd>←</kbd> skip</li>
+          <li><kbd>↑</kbd><kbd>↓</kbd> pichhla / agla</li>
+          <li><kbd>Space</kbd> pause · <kbd>M</kbd> mute</li>
+        </ul>
+        <p class="legal">Clips © Neela Film Productions, via the official
+          <a href="https://www.youtube.com/@SonySAB" target="_blank" rel="noopener">Sony SAB</a> and
+          <a href="https://www.youtube.com/@TaarakMehtaKaOoltahChashmahEpisodes" target="_blank" rel="noopener">TMKOC</a> channels.
+          Story arcs from the r/TMKOC guide by u/Inspector_Chingum. Fan project, not affiliated.</p>
+      </div>
+    </div>
+
+    <!-- start screen -->
+    <div id="start" class="start" role="button" tabindex="0">
+      <div id="startWall" class="start-wall" aria-hidden="true"></div>
+      <div class="start-body">
+        <div class="logo big" aria-hidden="true">
+          <span class="l1">Gokuldham</span>
+          <span class="l2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg>Gold</span>
+        </div>
+        <p class="tag">Taarak Mehta ke best pal<br><b><span id="clipCount">0</span> clips</b> · har episode se ek minute</p>
+        <ul class="rules">
+          <li><b>Upar swipe</b> · agla clip</li>
+          <li><b>Right swipe</b> · pasand, aise aur clips aage</li>
+          <li><b>Left swipe</b> · skip, dobara nahi dikhega</li>
+        </ul>
+        <button type="button" class="cta go">Shuru karo<small>sound on rahega</small></button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <template id="cardTpl">
+    <section class="card">
+      <div class="card-inner">
+        <div class="player"></div>
+        <div class="shade" aria-hidden="true"></div>
+        <div class="gesture" aria-hidden="true"></div>
+        <div class="progress"><div class="bar"></div></div>
+        <div class="paused-ind" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+        <div class="edge edge-like"></div>
+        <div class="edge edge-nope"></div>
+        <div class="stamp stamp-like"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Pasand!</span></div>
+        <div class="stamp stamp-nope"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Skip</span></div>
+        <nav class="rail">
+          <button class="btn like" type="button" aria-label="Like and show similar (swipe right)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><small>Pasand</small></button>
+          <button class="btn share" type="button" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l7 6.5-7 6.5v-4c-5 0-8.5 1.5-11 5 .6-5.5 4-9.6 11-10z"/></svg><small>Share</small></button>
+        </nav>
+        <div class="meta">
+          <span class="ep"></span>
+          <h2 class="title"></h2>
+          <p class="reason" hidden></p>
+          <p class="sub"></p>
+          <div class="cta-row">
+            <a class="cta watch" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch Full Episode</a>
+            <button type="button" class="ghost more-btn">View More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <script src="data/clips.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

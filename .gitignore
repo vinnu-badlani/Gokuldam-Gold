@@ -1,0 +1,8 @@
+.venv/
+sections/
+__pycache__/
+*.zip
+data/fetch.log
+.claude/
+.DS_Store
+node_modules/
