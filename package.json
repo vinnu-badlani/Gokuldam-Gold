@@ -2,7 +2,7 @@
   "name": "gokuldham-gold",
   "version": "1.0.0",
   "private": true,
-  "description": "Shuffled, sound-on swipe feed of the best 40 seconds from classic TMKOC episodes",
+  "description": "Gokuldham Gold: shuffled, sound-on swipe feed of one-minute classic Hindi comedy moments",
   "scripts": {
     "arcs": ".venv/bin/python scripts/add_reddit_arcs.py && bash scripts/run_all.sh",
     "fetch": "bash scripts/run_all.sh",
